@@ -1,0 +1,38 @@
+{
+  "name": "bidstream",
+  "private": true,
+  "type": "module",
+  "description": "Real-time auction platform: NestJS, PostgreSQL, React. Bids stay correct under concurrency and reach every client live.",
+  "license": "MIT",
+  "packageManager": "npm@11.11.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "npm run db:migrate -w @bidstream/api",
+    "db:seed": "npm run db:seed -w @bidstream/api",
+    "verify": "npm run format:check && npm run lint && turbo run typecheck test build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.6.0",
+    "eslint": "^10.11.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.9",
+    "turbo": "^2.11.6",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0"
+  }
+}

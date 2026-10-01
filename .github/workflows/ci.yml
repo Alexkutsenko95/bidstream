@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: bidstream
+          POSTGRES_PASSWORD: bidstream
+          POSTGRES_DB: bidstream_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bidstream -d bidstream_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://bidstream:bidstream@localhost:5432/bidstream_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npx turbo run typecheck test build
+
+  docker:
+    name: Docker stack smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: verify
+    steps:
+      - uses: actions/checkout@v5
+      # Builds both images, runs migrations, and waits for the API health check.
+      - run: docker compose up --build --detach --wait
+      # Through nginx, so the proxy config is exercised too.
+      - run: curl --fail --silent --show-error http://localhost:8080/api/health
+      - run: curl --fail --silent --show-error http://localhost:8080/ | grep -q 'id="root"'
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down --volumes

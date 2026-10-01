@@ -1,0 +1,6 @@
+dist/
+coverage/
+.turbo/
+node_modules/
+package-lock.json
+apps/api/drizzle/

@@ -1,0 +1,77 @@
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.inputWrap {
+  position: relative;
+  flex: 1;
+}
+
+.currency {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input {
+  padding-left: 26px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leading,
+.outbid {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.leading {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.outbid {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.error {
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.notice {
+  font-size: 14px;
+  color: var(--success);
+}
+
+.prompt,
+.closed {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.prompt a {
+  color: var(--accent-text);
+}
